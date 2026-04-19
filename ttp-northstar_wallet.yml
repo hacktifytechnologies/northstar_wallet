@@ -1,4 +1,4 @@
-- name: 'HACKTIFY: Setup Northstar Wallet Lab'
+- name: 'HACKTIFY: Setup northstar wallet Lab'
   id: 136c896d-b76b-7602-74fe-397ff3c4af37
   description: >-
     A digital wallet and financial services platform is running on port
@@ -18,16 +18,13 @@
     - name: sh
       platform: linux
       command: |
-        git clone https://github.com/hacktifytechnologies/northstar_wallet /opt/hacktify/northstar_wallet
-        cd /opt/hacktify/northstar_wallet
-        chmod +x setup.sh
-        bash setup.sh -a
+        git clone https://github.com/hacktifytechnologies/northstar_wallet /opt/hacktify/northstar_wallet && cd /opt/hacktify/northstar_wallet && docker compose pull && docker compose up -d && echo 'Lab deployment complete'
       code: null
       language: null
       build_target: null
       payloads: []
       uploads: []
-      timeout: 300
+      timeout: 600
       parsers: []
       cleanup: []
       variations: []
