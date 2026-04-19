@@ -1,0 +1,25 @@
+services:
+  web:
+    image: hacktifytechnologies/northstar-wallet:1.0
+    container_name: northstar-wallet
+    ports:
+      - "8094:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: northstar_wallet
+      DB_USER: root
+      DB_PASS: root
+    depends_on:
+      - db
+
+  db:
+    image: hacktifytechnologies/mysql-5.7:lab
+    container_name: northstar-wallet-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: northstar_wallet
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - ./database.sql:/docker-entrypoint-initdb.d/database.sql
+    ports:
+      - "3309:3306"

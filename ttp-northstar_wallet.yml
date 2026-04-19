@@ -1,0 +1,35 @@
+- name: 'HACKTIFY: Setup Northstar Wallet Lab'
+  id: 136c896d-b76b-7602-74fe-397ff3c4af37
+  description: >-
+    A digital wallet and financial services platform is running on port
+    8094. The platform allows users to manage their accounts and submit
+    support tickets. Log in as a standard user and explore the support
+    ticket system. Investigate whether you can access tickets belonging to
+    other users, and pay attention to any references or identifiers found in
+    ticket data. Your objective is to access confidential internal financial
+    records that should be restricted to privileged finance staff.
+  tactic: initial-access
+  technique_id: T1190
+  technique_name: 'Exploit Public-Facing Application'
+  singleton: true
+  repeatable: false
+  delete_payload: false
+  executors:
+    - name: sh
+      platform: linux
+      command: |
+        git clone https://github.com/hacktifytechnologies/northstar_wallet /opt/hacktify/northstar_wallet
+        cd /opt/hacktify/northstar_wallet
+        chmod +x setup.sh
+        bash setup.sh -a
+      code: null
+      language: null
+      build_target: null
+      payloads: []
+      uploads: []
+      timeout: 300
+      parsers: []
+      cleanup: []
+      variations: []
+      additional_info: {}
+  requirements: []
